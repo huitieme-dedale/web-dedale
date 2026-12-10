@@ -166,7 +166,7 @@ body.proj #prev,body.proj #next{display:grid}
 @media (prefers-reduced-motion:reduce){.feed.intro .t{animation:none!important}*{transition:none!important}.menu ul li{animation:none!important}}
 /* Titres, menu, boutons et étiquettes de cases : Resum Bold A (axe wght = 6). En dernier pour passer après les « font:inherit » */
 button{font-family:inherit}
-h1,h2,.lbl,.t .cap,.btn{font-variation-settings:"wght" 6}
+h1,h2,.lbl,.t .cap,.btn,.ab-tabs button,.cv h3{font-variation-settings:"wght" 6}
 /* Menu déroulant : au survol, l'encart se décale vers la droite et passe en Bold B (wght 7) */
 #list .lbl{transition:transform .22s cubic-bezier(.2,.7,.2,1),background .15s,color .15s,font-variation-settings .22s}
 #list li:hover .lbl,#list .lbl:focus-visible,#list .lbl.on{transform:translateX(12px);font-variation-settings:"wght" 8}
@@ -238,6 +238,22 @@ body:not(.proj):not(.aboutpg) .feed{margin-top:var(--navh,70px)}
   .toggle.lang{padding-left:12px;padding-right:12px}
   .toggle.lang{top:calc(env(safe-area-inset-top,0px) + var(--pad))!important;right:18px!important}
 }
+
+.ab-tabs{display:flex;gap:clamp(14px,2vw,28px);align-items:baseline}
+.ab-tabs button{all:unset;font-variation-settings:"wght" 6;cursor:pointer;font-size:clamp(1.3rem,3vw,2rem);text-transform:uppercase;letter-spacing:.05em;opacity:.3;transition:opacity .2s}
+.ab-tabs button.on{opacity:1}.ab-tabs button:hover{opacity:1}
+.ab-tabs button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.ab-pane[hidden]{display:none}
+.ab-pane.cv{display:flex;flex-direction:column;gap:clamp(26px,3.4vw,44px);font-size:clamp(.95rem,1.25vw,1.1rem);max-width:62ch}
+.ab-pane.cv[hidden]{display:none}
+.cv h3{font-size:clamp(1.3rem,3vw,2rem);text-transform:uppercase;letter-spacing:.05em;font-weight:400;border-top:6px solid currentColor;padding-top:10px;margin:0 0 10px}
+.cv p{margin:0;line-height:1.55}
+.cv-name{font-size:1.15em}.cv-tag{margin-top:12px!important}.cv-c{margin-top:12px!important}
+.cv-e{display:flex;flex-direction:column;gap:2px;border-top:1px solid currentColor;padding:8px 0 14px}
+.cv-e b{font-weight:inherit;text-decoration:none}.cv-e>span{line-height:1.5;opacity:.85}
+.cv-d{opacity:.6!important;font-size:.9em}
+.cv-g{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;margin-top:4px}
+.cv-g span{line-height:1.6}
 </style>
 </head>
 <body>
@@ -267,14 +283,16 @@ body:not(.proj):not(.aboutpg) .feed{margin-top:var(--navh,70px)}
 
 <template id="about-tpl">
   <div class="txt textpage about-txt">
-    <h2 id="a-title">À propos</h2>
+    <div class="ab-tabs" role="tablist"><button type="button" role="tab" class="on" data-t="a">À propos</button><button type="button" role="tab" data-t="cv">CV</button></div>
+    <div class="ab-pane" data-p="a">
     <p>Huitième Dédale est le nom d’un studio de création graphique, spécialisé dans la sérigraphie et la risographie, fondé par Octave Hervé. Le travail du studio s’applique à de nombreux domaines graphiques tels que l’identité visuelle, la signalétique, la conception éditoriale ou web, ou encore la production d’affiches…</p>
     <p>«&nbsp;Mon premier contact avec le graphisme s’est fait à travers le street art et le lettrage. Attiré par le dessin industriel et architectural, j’ai d’abord orienté mes études vers l’architecture. Afin de préparer mon entrée à l’ENSAB, j’ai suivi une classe préparatoire en arts appliqués à LISAA, où j’ai pu pleinement exprimer ma créativité. Cette expérience m’a convaincu d’abandonner l’architecture pour me consacrer pleinement au graphisme.</p>
     <p>Une fois mon diplôme de concepteur graphique en poche, j’ai poursuivi mon cursus en direction artistique 360° où je me suis découvert une passion pour les impressions sérigraphiques et risographiques. En parallèle, j’ai développé une activité indépendante au sein de laquelle je réalise des identités visuelles et crée des affiches.&nbsp;»</p>
     <h2 class="divers">Divers</h2>
     <p>Typographie utilisée : Resum de <a href="https://www.bb-bureau.fr" target="_blank" rel="noopener">Benoît Bodhuin</a></p>
     <p>Outil conçu avec : <a href="https://www.instagram.com/lustat6am/" target="_blank" rel="noopener">LustAt6AM</a></p>
-    </div>
+</div>
+    <div class="ab-pane cv" data-p="cv" hidden><header class="cv-h"><h3>Octave Hervé</h3><p class="cv-tag">En Master Direction artistique Graphisme 360 à LISAA Rennes, je recherche une alternance en graphisme pour 2027.</p><p class="cv-c"><a href="mailto:octave.herve1@gmail.com">octave.herve1@gmail.com</a></p></header><section class="cv-s"><h3>Expériences</h3><div class="cv-e"><span class="cv-d">Sept. 2026 – fév. 2027</span><b>Stage graphiste – La Contrée</b><span>Flyer PCAET pour Rennes Métropole, de la conception au BAT</span></div><div class="cv-e"><span class="cv-d">2025</span><b>Stage – Agence de communication</b><span>5 semaines chez Bearideas, Paris</span></div><div class="cv-e"><span class="cv-d">2023</span><b>Stage – Cabinet d’architecture</b><span>Cabinet de TERMET Emeline</span></div></section><section class="cv-s"><h3>Réalisations pratiques</h3><div class="cv-e"><span class="cv-d">2026</span><b>Identité visuelle</b><span>La Garde du Patrimoine : logo, palette, déclinaisons réseaux. Validée, droits cédés</span></div><div class="cv-e"><span class="cv-d">2026</span><b>Site web</b><span>RV Classic : refonte du site d’un atelier de restauration de voitures d’époque, en ligne (rvclassic.fr)</span></div><div class="cv-e"><span class="cv-d">2026</span><b>Charte graphique</b><span>Production de la charte de C-lab</span></div><div class="cv-e"><span class="cv-d">2026</span><b>Direction artistique</b><span>Édition Décloîtrés, partenariat Sciences Po Rennes et LISAA</span></div></section><section class="cv-s"><h3>Parcours scolaire</h3><div class="cv-e"><span class="cv-d">2026 – 2028</span><b>LISAA Rennes</b><span>Master DA – Graphisme 360 · L’Institut Supérieur des Arts Appliqués</span></div><div class="cv-e"><span class="cv-d">2023</span><b>Baccalauréat</b><span>Mention assez bien · Lycée Émile Zola</span></div></section><section class="cv-s"><h3>Compétences</h3><div class="cv-e"><b>Logiciels</b><div class="cv-g"><span>Photoshop</span><span>After Effects</span><span>InDesign</span><span>Glyph 3</span><span>Illustrator</span><span>Figma</span><span>Lightroom</span><span>Animate</span></div></div><div class="cv-e"><b>IA</b><div class="cv-g"><span>ChatGPT</span><span>Gemini</span><span>Claude</span><span>Firefly</span></div></div><div class="cv-e"><b>Langues</b><div class="cv-g"><span>Anglais B2</span></div></div><div class="cv-e"><b>Qualités</b><div class="cv-g"><span>Créatif</span><span>Organisé</span><span>Autonome</span><span>Patient</span></div></div></section><section class="cv-s"><h3>Loisirs</h3><div class="cv-g"><span>Musique</span><span>Street Art</span><span>Dessin</span><span>Échecs</span><span>Peinture</span><span>Voyage</span><span>Graphisme</span><span>Cinéma</span><span>Architecture</span><span>Sérigraphie</span></div></section></div>    </div>
   <aside class="txt contact-fixed" aria-label="Contact">
     <h2>Contact</h2>
     <p class="contact">Adresse mail :<br><a href="mailto:huitieme.dedale@gmail.com">huitieme.dedale@gmail.com</a><br>Instagram :<br><a href="https://instagram.com/huitieme.dedale" target="_blank" rel="noopener">@huitieme.dedale</a></p>
@@ -283,14 +301,16 @@ body:not(.proj):not(.aboutpg) .feed{margin-top:var(--navh,70px)}
 
 <template id="about-tpl-en">
   <div class="txt textpage about-txt">
-    <h2 id="a-title">About</h2>
+    <div class="ab-tabs" role="tablist"><button type="button" role="tab" class="on" data-t="a">About</button><button type="button" role="tab" data-t="cv">CV</button></div>
+    <div class="ab-pane" data-p="a">
     <p>Huitième Dédale is the name of a graphic design studio specialising in screen printing and risography, founded by Octave Hervé. The studio’s work covers many areas of graphic design, such as visual identity, signage, editorial and web design, and poster production…</p>
     <p>“My first contact with graphic design came through street art and lettering. Drawn to industrial and architectural drawing, I first steered my studies towards architecture. To prepare for the entrance exam of the ENSAB, I took a preparatory course in applied arts at LISAA, where I was able to fully express my creativity. That experience convinced me to give up architecture and devote myself entirely to graphic design.</p>
     <p>Once I had earned my graphic designer diploma, I continued my studies in 360° art direction, where I discovered a passion for screen printing and risograph printing. At the same time, I built up a freelance practice in which I create visual identities and posters.”</p>
     <h2 class="divers">Miscellaneous</h2>
     <p>Typeface used: Resum by <a href="https://www.bb-bureau.fr" target="_blank" rel="noopener">Benoît Bodhuin</a></p>
     <p>Tool built with: <a href="https://www.instagram.com/lustat6am/" target="_blank" rel="noopener">LustAt6AM</a></p>
-    </div>
+</div>
+    <div class="ab-pane cv" data-p="cv" hidden><header class="cv-h"><h3>Octave Hervé</h3><p class="cv-tag">I am studying for a Master’s in Art Direction – Graphic Design 360 at LISAA Rennes and am looking for a work-study placement in graphic design for 2027.</p><p class="cv-c"><a href="mailto:octave.herve1@gmail.com">octave.herve1@gmail.com</a></p></header><section class="cv-s"><h3>Experience</h3><div class="cv-e"><span class="cv-d">Sept. 2026 – Feb. 2027</span><b>Graphic design intern – La Contrée</b><span>PCAET flyer for Rennes Métropole, from concept to print-ready file</span></div><div class="cv-e"><span class="cv-d">2025</span><b>Internship – Communication agency</b><span>5 weeks at Bearideas, Paris</span></div><div class="cv-e"><span class="cv-d">2023</span><b>Internship – Architecture firm</b><span>Cabinet de TERMET Emeline</span></div></section><section class="cv-s"><h3>Selected work</h3><div class="cv-e"><span class="cv-d">2026</span><b>Visual identity</b><span>La Garde du Patrimoine: logo, palette, social media variations. Approved, rights assigned</span></div><div class="cv-e"><span class="cv-d">2026</span><b>Website</b><span>RV Classic: redesign of the website of a vintage car restoration workshop, live (rvclassic.fr)</span></div><div class="cv-e"><span class="cv-d">2026</span><b>Brand guidelines</b><span>Production of C-lab’s brand guidelines</span></div><div class="cv-e"><span class="cv-d">2026</span><b>Art direction</b><span>Décloîtrés publication, partnership between Sciences Po Rennes and LISAA</span></div></section><section class="cv-s"><h3>Education</h3><div class="cv-e"><span class="cv-d">2026 – 2028</span><b>LISAA Rennes</b><span>Master in Art Direction – Graphic Design 360 · L’Institut Supérieur des Arts Appliqués</span></div><div class="cv-e"><span class="cv-d">2023</span><b>Baccalauréat</b><span>Honours (mention assez bien) · Lycée Émile Zola</span></div></section><section class="cv-s"><h3>Skills</h3><div class="cv-e"><b>Software</b><div class="cv-g"><span>Photoshop</span><span>After Effects</span><span>InDesign</span><span>Glyph 3</span><span>Illustrator</span><span>Figma</span><span>Lightroom</span><span>Animate</span></div></div><div class="cv-e"><b>AI</b><div class="cv-g"><span>ChatGPT</span><span>Gemini</span><span>Claude</span><span>Firefly</span></div></div><div class="cv-e"><b>Languages</b><div class="cv-g"><span>English B2</span></div></div><div class="cv-e"><b>Strengths</b><div class="cv-g"><span>Creative</span><span>Organised</span><span>Independent</span><span>Patient</span></div></div></section><section class="cv-s"><h3>Interests</h3><div class="cv-g"><span>Music</span><span>Street art</span><span>Drawing</span><span>Chess</span><span>Painting</span><span>Travel</span><span>Graphic design</span><span>Cinema</span><span>Architecture</span><span>Screen printing</span></div></section></div>    </div>
   <aside class="txt contact-fixed" aria-label="Contact">
     <h2>Contact</h2>
     <p class="contact">Email:<br><a href="mailto:huitieme.dedale@gmail.com">huitieme.dedale@gmail.com</a><br>Instagram:<br><a href="https://instagram.com/huitieme.dedale" target="_blank" rel="noopener">@huitieme.dedale</a></p>
@@ -388,7 +408,7 @@ function render(){
   const ok = m && projects[+m[1]];
   if(ok && curIdx===null) setMenu(false);
   if(!ok && curIdx!==null) setMenu(true);
-  const ab = ["apropos","tools","exposition"].includes(h);
+  const ab = ["apropos","cv","tools","exposition"].includes(h);
   if(ab) setMenu(false); else if(wasAbout && !ok) setMenu(true);
   wasAbout = ab;
   document.body.classList.toggle("aboutpg", ab);
@@ -451,7 +471,13 @@ function initEd(){
   });
 }
 function showAbout(h){
-  if(h==="apropos") open_(document.getElementById(lang==="en" ? "about-tpl-en" : "about-tpl").innerHTML);
+  if(h==="apropos"||h==="cv"){
+    open_(document.getElementById(lang==="en" ? "about-tpl-en" : "about-tpl").innerHTML);
+    const setTab = t => { page.querySelectorAll(".ab-tabs button").forEach(b=>{ const on=b.dataset.t===t; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); });
+      page.querySelectorAll(".ab-pane").forEach(p=>{ p.hidden = p.dataset.p!==t; }); };
+    page.querySelectorAll(".ab-tabs button").forEach(b=>b.addEventListener("click",()=>{ setTab(b.dataset.t); try{ history.replaceState(null,"","#"+(b.dataset.t==="cv"?"cv":"apropos")); }catch(e){} }));
+    setTab(h==="cv"?"cv":"a");
+  }
   else open_(`<div class="txt textpage about-txt"><h2>${h==="tools"?"Tools":L_("Exposition")}</h2><p>${L_("Bientôt en cours")}</p></div>`);
 }
 function cat(c){ if(c==="Tools"||c==="Exposition") go(c.toLowerCase()); else filter(c); }
@@ -566,7 +592,7 @@ function buildMenu(){
 /* Section active : mise en évidence comme au survol (À propos, Tools, Exposition, ou le filtre courant) */
 function markMenu(){
   const h = (location.hash||"").slice(1), isP = /^p-\d+$/.test(h);
-  const act = h==="apropos" ? "about" : h==="tools" ? "Tools" : h==="exposition" ? "Exposition" : (!isP && curFilter!=="Tous" ? curFilter : null);
+  const act = (h==="apropos"||h==="cv") ? "about" : h==="tools" ? "Tools" : h==="exposition" ? "Exposition" : (!isP && curFilter!=="Tous" ? curFilter : null);
   list.querySelectorAll(".lbl").forEach(b=>b.classList.toggle("on", act!==null && (b.id==="about-btn" ? act==="about" : b.dataset.f===act)));
 }
 buildMenu(); markMenu();
